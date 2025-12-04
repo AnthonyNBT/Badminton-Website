@@ -1,0 +1,224 @@
+:root {
+    --court-color: #2E8B57;
+    --line-color: #fff;
+    --line-width: 4px;
+}
+
+body {
+    background-color: #e9ecef;
+}
+
+/* --- SÂN CẦU LÔNG --- */
+.court-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    aspect-ratio: 2.2 / 1;
+    background-color: var(--court-color);
+    border: var(--line-width) solid var(--line-color);
+    display: grid;
+    grid-template-columns: 70px 1fr 4px 1fr 70px;
+    grid-template-rows: 40px 1fr 1fr 40px;
+}
+
+/* Lines */
+.line-vertical-left {
+    grid-column: 2;
+    grid-row: 1/5;
+    border-left: var(--line-width) solid var(--line-color);
+}
+
+.line-vertical-right {
+    grid-column: 5;
+    grid-row: 1/5;
+    border-left: var(--line-width) solid var(--line-color);
+}
+
+.line-center-left {
+    grid-column: 2;
+    grid-row: 2/4;
+    border-bottom: var(--line-width) solid var(--line-color);
+    align-self: center;
+}
+
+.line-center-right {
+    grid-column: 4;
+    grid-row: 2/4;
+    border-bottom: var(--line-width) solid var(--line-color);
+    align-self: center;
+}
+
+.line-serve-short-left {
+    grid-column: 2;
+    grid-row: 1/5;
+    border-right: var(--line-width) solid var(--line-color);
+}
+
+.line-serve-short-right {
+    grid-column: 4;
+    grid-row: 1/5;
+    border-left: var(--line-width) solid var(--line-color);
+}
+
+.line-alley-top {
+    grid-column: 1/6;
+    grid-row: 2;
+    border-top: var(--line-width) solid var(--line-color);
+}
+
+.line-alley-bot {
+    grid-column: 1/6;
+    grid-row: 4;
+    border-top: var(--line-width) solid var(--line-color);
+}
+
+.net-area {
+    grid-column: 3;
+    grid-row: 1/5;
+    background: repeating-linear-gradient(45deg, #333 0, #333 1px, transparent 0, transparent 4px);
+    background-color: rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    position: relative;
+}
+
+.net-pole {
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    bottom: -10px;
+    width: 4px;
+    background: #000;
+    transform: translateX(-50%);
+}
+
+/* --- DOM VỊ TRÍ (PHYSICAL) --- */
+.zone-left-top {
+    grid-column: 1/3;
+    grid-row: 2/3;
+    position: relative;
+}
+
+.zone-left-bot {
+    grid-column: 1/3;
+    grid-row: 3/4;
+    position: relative;
+}
+
+.zone-right-top {
+    grid-column: 4/6;
+    grid-row: 2/3;
+    position: relative;
+}
+
+.zone-right-bot {
+    grid-column: 4/6;
+    grid-row: 3/4;
+    position: relative;
+}
+
+/* Player Badge */
+.player-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    display: block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    z-index: 20;
+    background-color: #adb5bd;
+    border: 2px solid transparent;
+    opacity: 0.9;
+}
+
+/* Highlight Styles */
+.is-server {
+    background-color: #0d6efd !important;
+    color: white !important;
+    border-color: white;
+    z-index: 25;
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+}
+
+.is-server::after {
+    content: ' \f45d';
+    font-family: "Font Awesome 6 Free";
+    margin-left: 5px;
+}
+
+.is-receiver {
+    background-color: #ffc107 !important;
+    color: black !important;
+    border-color: white;
+    z-index: 25;
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+}
+
+/* Scoreboard */
+.scoreboard {
+    background: #212529;
+    color: white;
+    border-radius: 0 0 20px 20px;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.score-num {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.team-label {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Buttons */
+.btn-score {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid white;
+    z-index: 30;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.btn-score-left {
+    left: 20px;
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-score-right {
+    right: 20px;
+    background: #dc3545;
+    color: white;
+}
+
+.modal-full-height .modal-dialog {
+    height: 90vh;
+}
+
+.modal-full-height .modal-content {
+    height: 100%;
+}

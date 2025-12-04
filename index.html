@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container mt-5" id="setup-screen">
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white text-center">
+                <h3><i class="fa-solid fa-gear"></i> THIẾT LẬP TRẬN ĐẤU</h3>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="btn-group" role="group">
+                        <input type="radio" class="btn-check" name="matchType" id="typeSingle" value="single"
+                            onchange="toggleInputs()">
+                        <label class="btn btn-outline-success btn-lg" for="typeSingle">Đánh Đơn</label>
+                        <input type="radio" class="btn-check" name="matchType" id="typeDouble" value="double"
+                            onchange="toggleInputs()" checked>
+                        <label class="btn btn-outline-success btn-lg" for="typeDouble">Đánh Đôi</label>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 border-end">
+                        <h4 class="text-primary text-center">TEAM A (Giao trước)</h4>
+                        <input type="text" id="pA1" class="form-control mb-2" placeholder="Tên A1" value="Nguyễn Văn A">
+                        <input type="text" id="pA2" class="form-control" placeholder="Tên A2" value="Trần Thị B">
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-danger text-center">TEAM B</h4>
+                        <input type="text" id="pB1" class="form-control mb-2" placeholder="Tên B1" value="Lê Văn C">
+                        <input type="text" id="pB2" class="form-control" placeholder="Tên B2" value="Phạm Thị D">
+                    </div>
+                </div>
+                <button onclick="startGame()" class="btn btn-dark w-100 mt-4 btn-lg">VÀO SÂN</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid px-0 d-none" id="game-screen">
+        <div class="scoreboard container-fluid">
+            <div class="row align-items-center text-center">
+                <div class="col-4">
+                    <div class="team-label text-primary" id="lbl-left">TEAM A</div>
+                </div>
+                <div class="col-4 d-flex justify-content-center gap-4">
+                    <span class="score-num text-primary" id="score-left">0</span>
+                    <span class="score-num text-muted">:</span>
+                    <span class="score-num text-danger" id="score-right">0</span>
+                </div>
+                <div class="col-4">
+                    <div class="team-label text-danger" id="lbl-right">TEAM B</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="position: relative; padding: 0 40px;">
+            <button class="btn btn-score btn-score-left" onclick="handleScoreClick('left')"><i
+                    class="fa-solid fa-plus"></i></button>
+
+            <div class="court-wrapper">
+                <div class="line-vertical-left"></div>
+                <div class="line-vertical-right"></div>
+                <div class="line-center-left"></div>
+                <div class="line-center-right"></div>
+                <div class="line-serve-short-left"></div>
+                <div class="line-serve-short-right"></div>
+                <div class="line-alley-top"></div>
+                <div class="line-alley-bot"></div>
+                <div class="net-area">
+                    <div class="net-pole"></div>
+                </div>
+
+                <div class="zone-left-top">
+                    <div id="dom-left-odd" class="player-badge"></div>
+                </div>
+                <div class="zone-left-bot">
+                    <div id="dom-left-even" class="player-badge"></div>
+                </div>
+                <div class="zone-right-top">
+                    <div id="dom-right-even" class="player-badge"></div>
+                </div>
+                <div class="zone-right-bot">
+                    <div id="dom-right-odd" class="player-badge"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-score btn-score-right" onclick="handleScoreClick('right')"><i
+                    class="fa-solid fa-plus"></i></button>
+        </div>
+
+        <div class="text-center mt-4">
+            <button class="btn btn-warning px-4 me-2" data-bs-toggle="modal" data-bs-target="#restartModal"><i
+                    class="fa-solid fa-rotate"></i> Bắt đầu lại</button>
+            <button class="btn btn-info px-4 text-white" onclick="showHistory()"><i class="fa-solid fa-list"></i> Lịch
+                sử</button>
+        </div>
+    </div>
+
+    <div class="modal fade" id="restartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title fw-bold">Tùy chọn</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-secondary" onclick="executeRestart(false)">Giữ nguyên sân & Reset
+                            điểm</button>
+                        <button class="btn btn-primary" onclick="executeRestart(true)">Đổi sân & Reset điểm</button>
+                        <hr>
+                        <button class="btn btn-dark" onclick="newMatch()">Trận Mới</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade modal-full-height" id="historyModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">LỊCH SỬ</h5><button type="button" class="btn-close"
+                        data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="overflow-y: auto;">
+                    <table class="table table-bordered text-center align-middle fs-5">
+                        <thead class="table-dark sticky-top">
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Tỉ số</th>
+                                <th>Đội ghi điểm</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="winnerModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content"
+                style="background: linear-gradient(135deg, #FFD700, #FDB931); border: 5px solid white;">
+                <div class="modal-body text-center py-5">
+                    <h1 class="animate__animated animate__bounceInDown display-1 fw-bold text-white mb-3">
+                        <i class="fa-solid fa-trophy"></i> CHIẾN THẮNG
+                    </h1>
+                    <h2 class="animate__animated animate__zoomIn text-dark fw-bold mb-4" id="winner-name">TEAM A</h2>
+                    <h3 class="bg-white rounded-pill d-inline-block px-5 py-2 fw-bold text-dark shadow">
+                        <span id="winner-score">21 - 19</span>
+                    </h3>
+
+                    <div class="mt-5 d-flex justify-content-center gap-3">
+                        <button class="btn btn-dark btn-lg px-4 shadow" data-bs-dismiss="modal"
+                            onclick="executeRestart(true)">
+                            <i class="fa-solid fa-rotate"></i> Đổi sân & Đấu tiếp
+                        </button>
+                        <button class="btn btn-light btn-lg px-4 shadow text-dark fw-bold" onclick="newMatch()">
+                            <i class="fa-solid fa-plus"></i> Trận mới
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
