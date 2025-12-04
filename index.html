@@ -13,12 +13,12 @@
 </head>
 
 <body>
-    <div class="container mt-5" id="setup-screen">
+    <div class="container-fluid mt-1" id="setup-screen">
         <div class="card shadow-lg">
             <div class="card-header bg-success text-white text-center">
-                <h3><i class="fa-solid fa-gear"></i> THIẾT LẬP TRẬN ĐẤU</h3>
+                <h3 class="mb-0"><i class="fa-solid fa-gear"></i> THIẾT LẬP TRẬN ĐẤU</h3>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body py-2">
                 <div class="text-center mb-4">
                     <div class="btn-group" role="group">
                         <input type="radio" class="btn-check" name="matchType" id="typeSingle" value="single"
@@ -30,12 +30,12 @@
                     </div>
                 </div>
                 <div class="row g-4">
-                    <div class="col-md-6 border-end">
+                    <div class="col-6 border-end mt-2">
                         <h4 class="text-primary text-center">TEAM A (Giao trước)</h4>
                         <input type="text" id="pA1" class="form-control mb-2" placeholder="Tên A1" value="Nguyễn Văn A">
                         <input type="text" id="pA2" class="form-control" placeholder="Tên A2" value="Trần Thị B">
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-6 mt-2">
                         <h4 class="text-danger text-center">TEAM B</h4>
                         <input type="text" id="pB1" class="form-control mb-2" placeholder="Tên B1" value="Lê Văn C">
                         <input type="text" id="pB2" class="form-control" placeholder="Tên B2" value="Phạm Thị D">
@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <div style="position: relative; padding: 0 40px;">
+        <div style="position: relative; padding: 0 80px;">
             <button class="btn btn-score btn-score-left" onclick="handleScoreClick('left')"><i
                     class="fa-solid fa-plus"></i></button>
 
@@ -98,7 +98,7 @@
                     class="fa-solid fa-plus"></i></button>
         </div>
 
-        <div class="text-center mt-4">
+        <div class="text-center mt-2">
             <button class="btn btn-warning px-4 me-2" data-bs-toggle="modal" data-bs-target="#restartModal"><i
                     class="fa-solid fa-rotate"></i> Bắt đầu lại</button>
             <button class="btn btn-info px-4 text-white" onclick="showHistory()"><i class="fa-solid fa-list"></i> Lịch
